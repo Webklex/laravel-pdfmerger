@@ -247,8 +247,9 @@ class PDFMerger {
                 }
             }
 
-            if ($duplexSafe && $oFPDI->page % 2) {
-                $oFPDI->AddPage($file['orientation'], [$size['width'], $size['height']]);
+            if ($duplexSafe && isset($size) && $oFPDI->PageNo() % 2) {
+                // Pad with a blank page in the same format as the last page of this document.
+                $oFPDI->AddPage($autoOrientation, [$size['width'], $size['height']]);
             }
         });
     }
